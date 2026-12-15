@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>区间选股 · Trade the Range</title>
+<link rel="stylesheet" href="/static/style.css?v=2">
+<script src="/static/app.js?v=2" defer></script>
+</head>
+<body>
+<header><nav>
+  <svg width="34" height="32" viewBox="0 0 34 32" aria-hidden="true" fill="none" stroke="currentColor"><path d="M1 3H33M1 29H33" stroke-width="2.5"/><path d="M1 23 11 10 21 22 33 8" stroke-width="4"/></svg>
+  <h1>区间选股</h1><span class="brand">Trade the Range</span>
+  <div class="actions">
+    <button id="help" class="flat">评分说明</button>
+    <select id="source" aria-label="行情来源"><option value="0">本地行情</option><option value="1">模拟示例</option></select>
+    <button id="refresh"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M17 8A7.2 7.2 0 1 0 17 13M17 2V8H11"/></svg>同步行情</button>
+  </div>
+</nav></header>
+<main>
+<div id="status" role="status">读取本地行情…</div>
+<div id="notice" role="status" hidden></div>
+<form id="config">
+  <div id="boards" class="fields"><b>交易板块</b>
+    <button type="button" id="all" class="flat">全选</button>
+    <button type="button" class="flat" id="defaults">恢复默认</button>
+  </div>
+  <div class="fields">
+    <label>观察周期<span class="num"><input id="n" type="number" value="20" min="5" max="60" required>日</span></label>
+    <label>最低评分<span class="num"><input id="score" type="number" value="70" min="0" max="100" step="any" required>分</span></label>
+    <label class="check"><input type="checkbox" id="lowOnly" checked>只看区间低位</label>
+    <label>位置 ≤<span class="num"><input id="cap" type="number" min="0" max="100" value="25" required>%</span></label>
+    <label class="check"><input type="checkbox" id="below">含跌破下沿</label>
+    <button id="tune" type="button" class="flat" aria-expanded="false">评分参数</button>
+    <button class="primary" id="apply">应用筛选</button>
+  </div>
+  <div id="advanced" class="fields" hidden>
+    <label>反转幅度<span class="num"><input id="step" type="number" min=".5" max="20" step=".5" value="3" required>%</span></label>
+    <label>最近拐点<span class="num"><input id="depth" type="number" min="2" max="10" value="4" required>个</span></label>
+    <label>振幅权重<span class="num"><input id="amp" type="number" min="0" max="15" value="7" required>分</span></label>
+    <label class="check"><input type="checkbox" checked id="bonus">收盘封板加分</label>
+  </div>
+</form>
+<div class="grid">
+<section class="list">
+  <div class="bar"><h2>震荡排行 <small id="count"></small></h2><input id="search" type="search" placeholder="代码 / 名称" aria-label="搜索">
+  <button id="download" class="flat">导出 CSV</button></div>
+  <div class="scroll"><table>
+    <thead><tr><th>序号</th><th>股票</th><th class="trend">收盘走势</th><th data-key="score">评分 ↓</th><th data-key="price">最新价</th><th data-key="position">区间位置</th><th data-key="turns">反转</th><th>涨 / 跌停</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <div class="bar foot"><span id="paging"></span><button id="prev">上一页</button><button id="next">下一页</button></div>
+</section>
+<section class="detail" id="detail"></section>
+</div>
+<footer>行情仅供研究，盘中结果会随价格变化。区间位置可以低于 0% 或高于 100%。</footer>
+</main>
+<dialog id="about">
+  <button class="flat" onclick="this.closest('dialog').close()">关闭 ×</button>
+  <h2>评分怎么读</h2>
+  <p>默认满分 100。往返波动占 85 分，日内振幅最多 7 分，收盘封板最多 8 分。关闭封板奖励后满分为 92 分。</p>
+  <h3>往返波动</h3>
+  <p>用累计绝对对数收益减去净变动的绝对值，衡量有多少涨跌被反向走势抵消。方向越均衡，往返幅度越大，得分越高。达到三次有效反转后，次数不再额外加分。</p>
+  <h3>区间与低位</h3>
+  <p>收盘价从局部极值反向移动达到设定幅度，才确认一个拐点。取最近几个已确认拐点的最低、最高收盘价为边界。区间下沿记为 0%，上沿为 100%。勾选“含跌破下沿”可纳入负值。不足两个拐点时，只在关闭低位筛选后显示。</p>
+  <h3>振幅与封板</h3>
+  <p>平均日振幅达到 10% 取得全部振幅分。涨停或跌停收盘加 3 分，两种都出现加 8 分。同向连板不叠加。盘中最新价用于试算，触板本身不加分。历史封板按板块规则估算。</p>
+</dialog>
+</body></html>

@@ -1,0 +1,152 @@
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+:root {
+  --ink: #1e1f23;
+  --muted: #686b73;
+  --rule: #dedfe3;
+  --accent: #bb1825;
+  --tint: #fff1f0;
+  --up: #d3212d;
+  --down: #158150;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: white;
+  font: 14px/1.5 Arial, "Microsoft YaHei", sans-serif;
+  font-variant-numeric: tabular-nums;
+  border-top: 4px solid var(--accent);
+}
+nav, main { width: min(1460px, 94%); margin: auto }
+nav, .actions, .fields, label, .num, .bar, .stock, .legend, #refresh {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header { border-bottom: 1px solid var(--rule) }
+nav { min-height: 68px; flex-wrap: wrap }
+nav > svg, em, #refresh, .picked b, .picked .trend { color: var(--accent) }
+h1, h2, h3, p { margin: 0 }
+h1 { font-size: 25px; letter-spacing: 1px }
+.brand { font: italic 18px Georgia, serif; color: #626267; margin-top: 5px }
+.actions, #defaults, #tune, #search, #prev, .stock strong { margin-left: auto }
+small, #status, footer, .foot, .legend, #readout { font-size: 13px; color: var(--muted); font-weight: 400 }
+#status { padding: 13px 0; word-spacing: 1px }
+#notice { background: #fff6eb; color: #774514; padding: 9px 12px; margin-bottom: 12px; overflow-wrap: anywhere }
+button, input, select {
+  background: white;
+  border: 1px solid #cdcfd5;
+  border-radius: 3px;
+  font: inherit;
+  color: inherit;
+  min-width: 0;
+  padding: 6px 11px;
+}
+button, select, input[type=checkbox], label:has([type=checkbox]), th[data-key], tbody tr { cursor: pointer }
+button:disabled, label:has(input:disabled) { opacity: .48; cursor: default }
+button:hover:not(:disabled), th[data-key]:hover { color: var(--accent); background: var(--tint) }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.flat { padding: 5px; border: none; color: #51545d; background: none; font-size: 13px }
+#refresh { gap: 6px; border-color: #daa3a4; font-weight: 600 }
+#apply { color: white; background: var(--accent); border-color: var(--accent); padding-inline: 24px; font-weight: 600 }
+#apply:hover { background: #98121b }
+#tune:after {
+  content: ""; display: inline-block; margin: 0 4px 3px 9px;
+  width: 6px; height: 6px; border: solid currentColor; border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+}
+#tune[aria-expanded=true]:after { transform: rotate(225deg); margin-bottom: 0 }
+form { border-block: 1px solid var(--rule); background: #fafafa; margin-bottom: 22px }
+.fields { padding: 13px 16px; gap: 12px clamp(16px, 2vw, 36px); flex-wrap: wrap }
+.fields + .fields { border-top: 1px solid #e8e8eb }
+#boards { padding-block: 9px }
+#boards b { font-size: 13px }
+label { gap: 7px }
+input[type=checkbox] { width: 15px; height: 15px; accent-color: var(--accent); margin: 0 }
+.num { gap: 0; padding-right: 9px; border: 1px solid #cdcfd5; border-radius: 3px; color: var(--muted); background: white }
+.num input { padding: 5px 0 5px 10px; width: 57px; border: none; font-weight: bold; color: var(--ink) }
+.grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 30px; align-items: start }
+.grid > section { min-width: 0; border-top: 2px solid var(--ink) }
+.grid > .list { border-color: var(--accent) }
+.bar, .stock { min-height: 62px }
+h2 { font-size: 18px }
+#count { margin-left: 6px; font-size: 14px }
+#search { width: 148px; padding: 5px 9px; font-size: 13px }
+.scroll { overflow-x: auto }
+table { width: 100%; border-collapse: collapse; text-align: right; white-space: nowrap }
+td, th { padding: 8px 10px; border-bottom: 1px solid #e8e8ea }
+th { background: #f5f5f6; color: #54565d; font-weight: normal; font-size: 13px }
+td { font-size: 15px }
+th:first-child, td:first-child { text-align: center; width: 48px; font-size: 13px; color: var(--muted) }
+td:nth-child(2), th:nth-child(2) { text-align: left }
+td b { font-size: 14px }
+td small { display: block; font-size: 12px; line-height: 1.3 }
+.trend { text-align: center; color: #70727b }
+.trend svg { display: block; width: 84px; margin: auto }
+em { font-style: normal; font-weight: bold; font-size: 16px }
+tbody tr:hover { background: #faf7f7 }
+tbody tr.picked { background: var(--tint) }
+.picked td:first-child { box-shadow: inset 3px 0 var(--accent); color: var(--accent) }
+.up { color: var(--up) }
+.down { color: var(--down) }
+.foot button { padding: 4px 9px }
+.stock h2 { display: inline-block; font-size: 21px; margin-right: 10px }
+.stock strong { font-size: 24px }
+.legend { background: #f5f5f6; padding: 8px 11px; justify-content: space-between; flex-wrap: wrap }
+.legend b { color: var(--ink) }
+#graph { width: 100%; display: block; cursor: crosshair }
+#readout { text-align: center; padding: 8px 0 13px; min-height: 40px }
+.range { padding: 15px 0; border-block: 1px solid var(--rule) }
+.range div { display: flex; justify-content: space-between }
+.range b { color: var(--accent) }
+.track { margin: 12px 4px 8px; height: 5px; background: #e4e4e6; position: relative }
+.track i { background: #e8a4a6 }
+.track b { position: absolute; top: -5px; width: 4px; height: 15px; background: var(--accent); transform: translateX(-50%) }
+.total { display: flex; gap: 10px; align-items: baseline; margin: 15px 0 10px; font-size: 16px }
+.total em { font-size: 20px }
+.metrics { display: grid; grid-template-columns: repeat(3, 1fr); row-gap: 13px }
+.metrics > div:not(:nth-child(3n+1)) { padding-left: 16px; border-left: 1px solid var(--rule) }
+.metrics b { display: block; font-size: 17px }
+footer { padding: 14px 0 26px; margin-top: 18px; border-top: 1px solid var(--rule) }
+.empty { padding: 46px 20px !important; text-align: center !important; color: var(--muted); white-space: normal }
+dialog { width: min(92vw, 540px); border: none; border-top: 3px solid var(--accent); padding: 26px; color: inherit }
+dialog button { float: right }
+dialog p { margin: 10px 0 18px; line-height: 1.8; color: #53545a }
+dialog::backdrop { background: #17171b55 }
+@media (max-width: 1250px) {
+  .grid { gap: 20px }
+  td, th { padding-inline: 6px }
+  .trend svg { width: 60px }
+  .fields { gap: 12px 16px }
+  .stock small { display: block }
+}
+@media (min-width: 981px) and (max-width: 1110px), (max-width: 630px) {
+  .trend { display: none }
+}
+@media (max-width: 980px) {
+  .grid { grid-template-columns: 1fr }
+  #graph { max-height: 360px; max-width: 735px; margin: auto }
+  #tune { margin-left: 0 }
+  #apply { margin-left: auto }
+}
+@media (max-width: 660px) {
+  nav { padding-block: 12px; gap: 8px }
+  h1 { font-size: 21px }
+  .brand { font-size: 16px }
+  .actions { width: 100%; justify-content: space-between; font-size: 13px }
+  .actions select { margin-left: auto }
+  .fields { padding: 12px 8px; font-size: 13px; gap: 12px }
+  #boards b, td:first-child, th:first-child { display: none }
+  .picked td:nth-child(2) { box-shadow: inset 2px 0 var(--accent) }
+  .num input { width: 45px }
+  #search { width: 98px }
+  .bar { gap: 4px; min-height: 52px }
+  th, td, td b { font-size: 12px; padding: 8px 4px }
+  td small { font-size: 10px }
+  em { font-size: 14px }
+  h2 { font-size: 16px }
+  .empty:first-child { display: table-cell }
+  .stock h2 { font-size: 18px }
+  .stock strong { font-size: 20px }
+  #readout, #status, .legend { font-size: 12px }
+}

@@ -1,0 +1,6 @@
+{
+  "cache": {
+    "auto_cleanup": true,
+    "retention_days": 90
+  }
+}
